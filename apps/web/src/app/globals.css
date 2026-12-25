@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-forest: #1B4332;
+  --brand-deep: #2D6A4F;
+  --brand-olive: #52796F;
+  --brand-cream: #FAF7F0;
+  --brand-gold: #C9A227;
+}
