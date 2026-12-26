@@ -19,6 +19,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'শাহমির ফুড | Shahmir Food — খাঁটি ও প্রাকৃতিক খাদ্যপণ্য',
   description: 'বাংলাদেশের বিশ্বস্ত খাঁটি ও প্রাকৃতিক খাদ্যপণ্যের অনলাইন স্টোর — শাহমির ফুড।',
+  icons: {
+    icon: '/images/shahmir-logo-main.jpg',
+    apple: '/images/shahmir-logo-main.jpg',
+  },
 };
 
 export default function RootLayout({
