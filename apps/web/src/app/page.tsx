@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { PRODUCTS, ProductItem } from '@/data/products';
 import { ShahmirLogo } from '@/components/ShahmirLogo';
+import { HeaderMoreMenu } from '@/components/HeaderMoreMenu';
 import { BD_DISTRICTS } from '@/data/bd-locations';
 
 const HERO_SLIDES = [
@@ -325,6 +326,8 @@ export default function HomePage() {
               <ShoppingBag className="h-4 w-4" />
               <span>{bn ? `কার্ট (${cartCount})` : `Cart (${cartCount})`}</span>
             </button>
+
+            <HeaderMoreMenu lang={lang} />
           </div>
         </div>
       </header>
@@ -683,9 +686,18 @@ export default function HomePage() {
             {bn ? 'শাহমির ফুড — খাঁটি ও নিরাপদ খাদ্যপণ্য' : 'Shahmir Food — Pure & Natural Foods'}
           </p>
         </div>
-        <div className="mt-4 flex justify-center gap-5">
+        <div className="mt-4 flex flex-wrap justify-center gap-5">
+          <Link href="/about" className="hover:text-[#163628] hover:underline">
+            {bn ? 'আমাদের সম্পর্কে' : 'About Us'}
+          </Link>
           <Link href="/track" className="hover:text-[#163628] hover:underline">
             {bn ? 'অর্ডার ট্র্যাকিং' : 'Track Order'}
+          </Link>
+          <Link href="/contact" className="hover:text-[#163628] hover:underline">
+            {bn ? 'যোগাযোগ' : 'Contact'}
+          </Link>
+          <Link href="/faq" className="hover:text-[#163628] hover:underline">
+            {bn ? 'সচরাচর জিজ্ঞাসা' : 'FAQ'}
           </Link>
           <Link href="/terms" className="hover:text-[#163628] hover:underline">
             {bn ? 'শর্তাবলি' : 'Terms'}
