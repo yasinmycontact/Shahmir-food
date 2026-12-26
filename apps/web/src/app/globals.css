@@ -15,12 +15,18 @@ body,
 button,
 input,
 select,
-textarea {
-  font-family: var(--font-bengali), var(--font-sans), 'Hind Siliguri', sans-serif;
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-bengali), 'Hind Siliguri', var(--font-sans), sans-serif;
 }
 
 .font-display-bn {
-  font-family: var(--font-display-bn), var(--font-bengali), 'Hind Siliguri', sans-serif;
+  font-family: var(--font-bengali), 'Hind Siliguri', sans-serif;
 }
 
 .font-display-en {
