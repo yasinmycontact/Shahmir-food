@@ -379,7 +379,11 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="max-w-2xl text-white"
             >
-              <h1 className="text-3xl font-bold leading-tight tracking-tight drop-shadow-md sm:text-5xl lg:text-6xl">
+              <h1
+                className={`text-3xl font-bold leading-tight tracking-tight drop-shadow-md sm:text-5xl lg:text-6xl ${
+                  bn ? 'font-display-bn' : 'font-display-en'
+                }`}
+              >
                 {bn ? HERO_SLIDES[heroIndex].titleBn : HERO_SLIDES[heroIndex].titleEn}
               </h1>
               <p className="mt-5 text-sm leading-relaxed text-white/90 sm:text-lg">
@@ -663,12 +667,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer (Zero emojis) */}
-      <footer className="border-t border-[#E5E0D5] bg-white px-4 py-10 text-center text-xs text-[#52606D]">
-        <p className="text-sm font-bold text-[#163628]">
-          {bn ? 'শাহমির ফুড' : 'Shahmir Food'}
-        </p>
-        <div className="mt-3 flex justify-center gap-5">
+      {/* Footer */}
+      <footer className="border-t border-[#E5E0D5] bg-white px-4 py-12 text-center text-xs text-[#52606D]">
+        <div className="mx-auto flex flex-col items-center">
+          <img
+            src="/images/shahmir-logo-full.png"
+            alt={bn ? 'শাহমির ফুড' : 'Shahmir Food'}
+            className="h-16 w-auto object-contain sm:h-20"
+          />
+          <p
+            className={`mt-3 text-base font-bold text-[#14532D] ${
+              bn ? 'font-display-bn' : 'font-display-en'
+            }`}
+          >
+            {bn ? 'শাহমির ফুড — খাঁটি ও নিরাপদ খাদ্যপণ্য' : 'Shahmir Food — Pure & Natural Foods'}
+          </p>
+        </div>
+        <div className="mt-4 flex justify-center gap-5">
           <Link href="/track" className="hover:text-[#163628] hover:underline">
             {bn ? 'অর্ডার ট্র্যাকিং' : 'Track Order'}
           </Link>

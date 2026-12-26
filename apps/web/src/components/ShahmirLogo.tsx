@@ -6,18 +6,31 @@ export function ShahmirLogo({
   className?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
       <img
-        src="/images/shahmir-logo-main.jpg"
+        src="/images/shahmir-emblem.png"
         alt={lang === 'bn' ? 'শাহমির ফুড লোগো' : 'Shahmir Food Logo'}
-        className="h-11 w-11 rounded-lg object-contain mix-blend-multiply sm:h-12 sm:w-12"
+        className="h-11 w-auto shrink-0 object-contain sm:h-12"
       />
+      <span className="h-8 w-px shrink-0 bg-[#D97706]/35" aria-hidden="true" />
       <span className="flex flex-col leading-none">
-        <span className="text-lg font-extrabold tracking-tight text-[#14532D] sm:text-xl">
-          {lang === 'bn' ? 'শাহমির ফুড' : 'Shahmir Food'}
+        <span
+          className={`text-xl font-extrabold tracking-tight text-[#14532D] sm:text-2xl ${
+            lang === 'bn' ? 'font-display-bn' : 'font-display-en'
+          }`}
+        >
+          {lang === 'bn' ? (
+            <>
+              শাহমির <span className="text-[#EA580C]">ফুড</span>
+            </>
+          ) : (
+            <>
+              Shahmir <span className="text-[#EA580C]">Food</span>
+            </>
+          )}
         </span>
-        <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#B45309]">
-          {lang === 'bn' ? 'খাঁটি ও প্রাকৃতিক' : 'Pure & Natural'}
+        <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.2em] text-[#52606D]">
+          {lang === 'bn' ? 'খাঁটি • প্রাকৃতিক • সতেজ' : 'PURE • NATURAL • FRESH'}
         </span>
       </span>
     </span>

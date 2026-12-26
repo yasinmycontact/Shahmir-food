@@ -1,0 +1,18 @@
+<svg width="440" height="150" viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="440" height="150" fill="#FFFFFF"/>
+
+  <!-- Concept G: Pure Minimal Interlocking SF (No product-specific icon) -->
+  <g transform="translate(26, 20)">
+    <text x="0" y="88" fill="#14532D" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="96" font-weight="900" letter-spacing="-4">S</text>
+    <!-- Subtle organic ribbon cut inside S -->
+    <path d="M12 20C32 42 42 52 50 76" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M18 20C38 42 46 52 54 76" stroke="#4ADE80" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85"/>
+    <!-- Bold Orange F tightly paired -->
+    <text x="58" y="88" fill="#EA580C" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="96" font-weight="900" letter-spacing="-4">F</text>
+  </g>
+
+  <!-- Crisp Editorial Wordmark -->
+  <text x="158" y="76" fill="#0F2A1D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="40" font-weight="900" letter-spacing="-1">Shahmir</text>
+  <text x="159" y="108" fill="#EA580C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800" letter-spacing="5">FOOD</text>
+  <line x1="252" y1="101" x2="386" y2="101" stroke="#14532D" stroke-width="2" stroke-opacity="0.25"/>
+</svg>

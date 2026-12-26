@@ -3,9 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --brand-forest: #1B4332;
-  --brand-deep: #2D6A4F;
+  --brand-forest: #163628;
+  --brand-deep: #14532D;
   --brand-olive: #52796F;
   --brand-cream: #FAF7F0;
   --brand-gold: #C9A227;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-bengali), var(--font-sans), 'Hind Siliguri', sans-serif;
+}
+
+.font-display-bn {
+  font-family: var(--font-display-bn), var(--font-bengali), 'Hind Siliguri', sans-serif;
+}
+
+.font-display-en {
+  font-family: var(--font-display-en), Georgia, serif;
 }

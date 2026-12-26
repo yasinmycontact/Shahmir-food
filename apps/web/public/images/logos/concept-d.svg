@@ -1,0 +1,21 @@
+<svg width="420" height="140" viewBox="0 0 420 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="420" height="140" fill="#FFFFFF"/>
+
+  <!-- Concept D: Interlocking Flat Geometric SF + Honey Drop -->
+  <g transform="translate(24, 22)">
+    <!-- Bold Forest Green S -->
+    <path d="M50 18C44 8 33 4 22 4C9 4 0 11 0 22C0 34 10 38 23 41C35 44 43 47 43 57C43 66 34 72 22 72C12 72 4 66 0 57" stroke="#14532D" stroke-width="14" stroke-linecap="round"/>
+    <!-- Interlocking Saffron Orange F -->
+    <path d="M62 84V14H106" stroke="#EA580C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62 49H95" stroke="#EA580C" stroke-width="14" stroke-linecap="round"/>
+    <!-- Clean Negative-Space Golden Honey Drop Accent -->
+    <path d="M98 62C98 62 110 76 110 83C110 89.6 104.6 95 98 95C91.4 95 86 89.6 86 83C86 76 98 62 98 62Z" fill="#F59E0B"/>
+    <circle cx="94.5" cy="83.5" r="2.2" fill="#FEF3C7"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="158" y="68" fill="#14532D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="38" font-weight="900" letter-spacing="-0.8">Shahmir</text>
+  <text x="159" y="102" fill="#EA580C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800" letter-spacing="2.5">FOOD</text>
+  <line x1="252" y1="94" x2="365" y2="94" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+</svg>

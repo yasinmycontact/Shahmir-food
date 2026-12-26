@@ -1,0 +1,18 @@
+<svg width="440" height="150" viewBox="0 0 440 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="440" height="150" fill="#FFFFFF"/>
+
+  <!-- Concept H: Bold Universal Squircle SF Badge (Zero product icons) -->
+  <g transform="translate(26, 22)">
+    <rect x="0" y="0" width="106" height="106" rx="28" fill="#0F2A1D"/>
+    <rect x="5" y="5" width="96" height="96" rx="24" stroke="#4ADE80" stroke-opacity="0.18" stroke-width="1.5"/>
+    <text x="17" y="74" fill="#4ADE80" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="60" font-weight="900" letter-spacing="-2">S</text>
+    <text x="53" y="74" fill="#F59E0B" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="60" font-weight="900" letter-spacing="-2">F</text>
+    <!-- Clean accent bar -->
+    <rect x="22" y="84" width="62" height="4" rx="2" fill="#F59E0B" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="156" y="72" fill="#0F2A1D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="38" font-weight="900" letter-spacing="-0.6">Shahmir</text>
+  <text x="318" y="72" fill="#EA580C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="38" font-weight="900" letter-spacing="-0.6">Food</text>
+  <text x="158" y="100" fill="#52606D" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.5">PURE • NATURAL • FRESH</text>
+</svg>
