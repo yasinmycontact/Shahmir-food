@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { PRODUCTS, ProductItem } from '@/data/products';
 import { ShahmirLogo } from '@/components/ShahmirLogo';
+import { BD_DISTRICTS } from '@/data/bd-locations';
 
 const HERO_SLIDES = [
   {
@@ -103,9 +104,17 @@ export default function HomePage() {
 
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [selectedThana, setSelectedThana] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
+  const [orderError, setOrderError] = useState<string | null>(null);
 
   const bn = lang === 'bn';
+
+  const currentDistrictObj = useMemo(
+    () => BD_DISTRICTS.find((d) => d.name === selectedDistrict) ?? null,
+    [selectedDistrict],
+  );
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((p) => {
@@ -124,7 +133,14 @@ export default function HomePage() {
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const cartSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const deliveryFee = cartSubtotal >= 1500 || cartSubtotal === 0 ? 0 : 80;
+  const deliveryFee =
+    cartSubtotal === 0 || cartSubtotal >= 1500
+      ? 0
+      : selectedDistrict === 'ঢাকা'
+        ? 60
+        : selectedDistrict
+          ? 120
+          : 80;
 
   function showToast(msg: string) {
     setToast(msg);
@@ -193,14 +209,37 @@ export default function HomePage() {
 
   async function handlePlaceOrder(e: React.FormEvent) {
     e.preventDefault();
+    setOrderError(null);
+
+    const cleanedPhone = customerPhone.replace(/[\s-]/g, '');
+    if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(cleanedPhone)) {
+      setOrderError(
+        bn
+          ? 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)'
+          : 'Please enter a valid 11-digit BD mobile number (017XXXXXXXX)',
+      );
+      return;
+    }
+
+    if (!selectedDistrict || !selectedThana) {
+      setOrderError(
+        bn
+          ? 'দয়া করে আপনার জেলা ও থানা নির্বাচন করুন'
+          : 'Please select your district and thana',
+      );
+      return;
+    }
+
+    const fullAddress = `${customerAddress.trim() ? customerAddress.trim() + ', ' : ''}${selectedThana}, ${selectedDistrict}`;
+
     try {
       const res = await fetch('/api/v1/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          customerName,
-          customerPhone,
-          shippingAddr: customerAddress,
+          customerName: customerName.trim() || 'গ্রাহক',
+          customerPhone: cleanedPhone,
+          shippingAddr: fullAddress,
           paymentMethod: 'COD',
           items: cart.map((item) => ({
             variantId: item.productId,
@@ -901,45 +940,131 @@ export default function HomePage() {
                 </div>
               ) : (
                 <form onSubmit={handlePlaceOrder} className="mt-4 space-y-3">
-                  <input
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder={bn ? 'আপনার নাম' : 'Full Name'}
-                    className="w-full rounded-lg border border-[#D8D1C2] px-3.5 py-2.5 text-sm focus:border-[#163628] focus:outline-none"
-                  />
-                  <input
-                    type="tel"
-                    required
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder={
-                      bn ? 'মোবাইল নম্বর (01XXXXXXXXX)' : 'Phone (01XXXXXXXXX)'
-                    }
-                    className="w-full rounded-lg border border-[#D8D1C2] px-3.5 py-2.5 text-sm focus:border-[#163628] focus:outline-none"
-                  />
-                  <textarea
-                    required
-                    rows={3}
-                    value={customerAddress}
-                    onChange={(e) => setCustomerAddress(e.target.value)}
-                    placeholder={
-                      bn
-                        ? 'সম্পূর্ণ ডেলিভারি ঠিকানা (বাসা, রোড, এলাকা, জেলা)'
-                        : 'Full delivery address'
-                    }
-                    className="w-full rounded-lg border border-[#D8D1C2] px-3.5 py-2.5 text-sm focus:border-[#163628] focus:outline-none"
-                  />
-                  <div className="rounded-lg bg-[#FAF7F0] p-3 text-sm">
-                    <div className="flex justify-between font-bold text-[#163628]">
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#163628]">
+                      {bn ? 'মোবাইল নম্বর *' : 'Mobile Number *'}
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="01XXXXXXXXX"
+                      className="w-full rounded-lg border border-[#D8D1C2] px-3.5 py-2.5 text-sm font-medium focus:border-[#163628] focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-bold text-[#163628]">
+                        {bn ? 'জেলা নির্বাচন করুন *' : 'Select District *'}
+                      </label>
+                      <select
+                        required
+                        value={selectedDistrict}
+                        onChange={(e) => {
+                          setSelectedDistrict(e.target.value);
+                          setSelectedThana('');
+                        }}
+                        className="w-full rounded-lg border border-[#D8D1C2] bg-white px-3 py-2.5 text-sm focus:border-[#163628] focus:outline-none"
+                      >
+                        <option value="">
+                          {bn ? '-- জেলা বেছে নিন --' : '-- Choose District --'}
+                        </option>
+                        {BD_DISTRICTS.map((d) => (
+                          <option key={d.name} value={d.name}>
+                            {bn ? d.name : d.en}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-bold text-[#163628]">
+                        {bn ? 'থানা / উপজেলা *' : 'Select Thana *'}
+                      </label>
+                      <select
+                        required
+                        disabled={!selectedDistrict}
+                        value={selectedThana}
+                        onChange={(e) => setSelectedThana(e.target.value)}
+                        className="w-full rounded-lg border border-[#D8D1C2] bg-white px-3 py-2.5 text-sm focus:border-[#163628] focus:outline-none disabled:bg-[#FAF7F0] disabled:text-[#52606D]"
+                      >
+                        <option value="">
+                          {selectedDistrict
+                            ? bn
+                              ? '-- থানা বেছে নিন --'
+                              : '-- Choose Thana --'
+                            : bn
+                              ? 'আগে জেলা নিন'
+                              : 'Select district first'}
+                        </option>
+                        {currentDistrictObj?.thanas.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#163628]">
+                      {bn ? 'গ্রাম / বাসা / রোড (ঠিকানা)' : 'House / Road / Village'}
+                    </label>
+                    <input
+                      type="text"
+                      value={customerAddress}
+                      onChange={(e) => setCustomerAddress(e.target.value)}
+                      placeholder={
+                        bn ? 'যেমন: বাসা ১২, বাজার রোড (ঐচ্ছিক)' : 'e.g., House 12, Market Road'
+                      }
+                      className="w-full rounded-lg border border-[#D8D1C2] px-3.5 py-2.5 text-sm focus:border-[#163628] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-[#163628]">
+                      {bn ? 'আপনার নাম (ঐচ্ছিক)' : 'Your Name (Optional)'}
+                    </label>
+                    <input
+                      type="text"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder={bn ? 'নাম লিখুন' : 'Enter name'}
+                      className="w-full rounded-lg border border-[#D8D1C2] px-3.5 py-2.5 text-sm focus:border-[#163628] focus:outline-none"
+                    />
+                  </div>
+
+                  {orderError && (
+                    <p className="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+                      {orderError}
+                    </p>
+                  )}
+
+                  <div className="space-y-1 rounded-lg bg-[#FAF7F0] p-3 text-xs">
+                    <div className="flex justify-between text-[#52606D]">
+                      <span>{bn ? 'পণ্যের দাম:' : 'Subtotal:'}</span>
+                      <span>৳ {cartSubtotal}</span>
+                    </div>
+                    <div className="flex justify-between text-[#52606D]">
+                      <span>{bn ? 'ডেলিভারি চার্জ:' : 'Delivery Fee:'}</span>
+                      <span>
+                        {deliveryFee === 0
+                          ? bn
+                            ? 'ফ্রি'
+                            : 'Free'
+                          : `৳ ${deliveryFee}`}
+                      </span>
+                    </div>
+                    <div className="flex justify-between border-t border-[#E5E0D5] pt-1.5 text-sm font-bold text-[#163628]">
                       <span>{bn ? 'সর্বমোট পরিশোধযোগ্য:' : 'Total Payable:'}</span>
                       <span>৳ {cartSubtotal + deliveryFee}</span>
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#C9A227] py-3 text-sm font-bold text-[#163628] hover:bg-[#b8921f]"
+                    className="w-full rounded-lg bg-[#C9A227] py-3.5 text-sm font-bold text-[#163628] shadow-sm transition hover:bg-[#b8921f]"
                   >
                     {bn ? 'অর্ডার কনফার্ম করুন' : 'Confirm Order'}
                   </button>
