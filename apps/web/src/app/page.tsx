@@ -483,31 +483,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Products Grid with Subtle Botanical Glass Background */}
+      {/* Products Grid: Dark Natural Glass Background + Crisp Pure White Cards */}
       <section
         id="products"
-        className="bg-botanical-pattern relative overflow-hidden py-14"
+        className="relative overflow-hidden bg-gradient-to-br from-[#10261d] via-[#163628] to-[#0d1f17] py-14"
       >
-        {/* Soft ambient glass glows behind product cards */}
+        {/* Subtle botanical line overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-[#16A34A]/10 blur-3xl"
+          className="bg-botanical-pattern pointer-events-none absolute inset-0"
+        />
+        {/* Soft glass ambient glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-12 h-96 w-96 rounded-full bg-[#22C55E]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#C9A227]/12 blur-3xl"
+          className="pointer-events-none absolute -right-24 bottom-8 h-[28rem] w-[28rem] rounded-full bg-[#C9A227]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#163628]/[0.05] blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-[#163628] sm:text-2xl">
+          <h2 className="text-xl font-bold text-white sm:text-2xl">
             {bn ? 'আমাদের পণ্যসমূহ' : 'Our Products'}
           </h2>
-          <span className="rounded-full border border-[#163628]/15 bg-white/70 px-3 py-1 text-xs font-semibold text-[#52606D] backdrop-blur-sm">
+          <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#FDE047] backdrop-blur-md">
             {bn
               ? `মোট ${filteredProducts.length}টি পণ্য`
               : `${filteredProducts.length} products`}
@@ -528,7 +533,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/75 shadow-[0_8px_30px_rgba(22,54,40,0.06)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-[#163628]/20 hover:bg-white/95 hover:shadow-[0_18px_42px_rgba(22,54,40,0.12)]"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white bg-white shadow-[0_14px_36px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_rgba(0,0,0,0.38)]"
               >
                 <div>
                   {/* Clickable Product Image -> Opens Lightbox */}
