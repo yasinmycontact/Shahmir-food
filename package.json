@@ -7,8 +7,9 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspace=@organik/web",
+    "build": "npm run build --workspace=@organik/shared-types --workspace=@organik/validation --workspace=@organik/config --workspace=@organik/ui && npm run build --workspace=@organik/web",
+    "build:all": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
