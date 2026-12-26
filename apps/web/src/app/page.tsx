@@ -902,22 +902,31 @@ export default function HomePage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl"
             >
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-[#163628]">
-                  {bn ? 'দ্রুত অর্ডার (ক্যাশ অন ডেলিভারি)' : 'Quick Order (Cash on Delivery)'}
-                </h2>
+              {/* Modal Header */}
+              <div className="flex items-center justify-between border-b border-[#E5E0D5] bg-[#FAF7F0] px-6 py-4">
+                <div>
+                  <h2 className="text-lg font-bold text-[#163628]">
+                    {bn ? 'দ্রুত অর্ডার (ক্যাশ অন ডেলিভারি)' : 'Quick Order (Cash on Delivery)'}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#52606D]">
+                    {bn ? 'পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন' : 'Pay when you receive your order'}
+                  </p>
+                </div>
                 <button
                   onClick={() => {
                     setCheckoutOpen(false);
                     setOrderSuccessId(null);
                   }}
+                  className="rounded-full p-1.5 text-[#52606D] transition hover:bg-white hover:text-[#163628]"
+                  aria-label="Close"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
+              <div className="p-6">
               {orderSuccessId ? (
                 <div className="py-8 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" />
@@ -939,7 +948,54 @@ export default function HomePage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handlePlaceOrder} className="mt-4 space-y-3">
+                <form onSubmit={handlePlaceOrder} className="space-y-4">
+                  {/* Ordered Items Summary */}
+                  {cart.length > 0 && (
+                    <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF7F0]/70 p-3">
+                      <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#52606D]">
+                        {bn ? `নির্বাচিত পণ্য (${cartCount})` : `Selected Items (${cartCount})`}
+                      </p>
+                      <div className="max-h-32 space-y-2 overflow-y-auto pr-1">
+                        {cart.map((item) => (
+                          <div
+                            key={`${item.productId}-${item.sizeLabel}`}
+                            className="flex items-center gap-2.5 rounded-lg bg-white p-2"
+                          >
+                            <img
+                              src={item.image}
+                              alt={bn ? item.name : item.nameEn}
+                              className="h-11 w-11 rounded-md object-cover"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-xs font-bold text-[#1F2933]">
+                                {bn ? item.name : item.nameEn}
+                              </p>
+                              <p className="text-[11px] text-[#52606D]">
+                                {item.sizeLabel} • ৳ {item.price}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => updateQty(item.productId, item.sizeLabel, -1)}
+                                className="rounded border border-[#D8D1C2] p-1 hover:bg-[#FAF7F0]"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span className="w-4 text-center text-xs font-bold">{item.qty}</span>
+                              <button
+                                type="button"
+                                onClick={() => updateQty(item.productId, item.sizeLabel, 1)}
+                                className="rounded border border-[#D8D1C2] p-1 hover:bg-[#FAF7F0]"
+                              >
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div>
                     <label className="mb-1 block text-xs font-bold text-[#163628]">
                       {bn ? 'মোবাইল নম্বর *' : 'Mobile Number *'}
@@ -1070,6 +1126,7 @@ export default function HomePage() {
                   </button>
                 </form>
               )}
+              </div>
             </motion.div>
           </motion.div>
         )}
