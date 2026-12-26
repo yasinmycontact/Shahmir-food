@@ -483,13 +483,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Products Grid */}
-      <section id="products" className="mx-auto max-w-7xl px-4 py-10">
+      {/* Products Grid with Subtle Botanical Glass Background */}
+      <section
+        id="products"
+        className="bg-botanical-pattern relative overflow-hidden py-14"
+      >
+        {/* Soft ambient glass glows behind product cards */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-[#16A34A]/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#C9A227]/12 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#163628]/[0.05] blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-[#163628] sm:text-2xl">
             {bn ? 'আমাদের পণ্যসমূহ' : 'Our Products'}
           </h2>
-          <span className="text-xs font-semibold text-[#52606D]">
+          <span className="rounded-full border border-[#163628]/15 bg-white/70 px-3 py-1 text-xs font-semibold text-[#52606D] backdrop-blur-sm">
             {bn
               ? `মোট ${filteredProducts.length}টি পণ্য`
               : `${filteredProducts.length} products`}
@@ -510,7 +528,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E0D5] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/75 shadow-[0_8px_30px_rgba(22,54,40,0.06)] backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-[#163628]/20 hover:bg-white/95 hover:shadow-[0_18px_42px_rgba(22,54,40,0.12)]"
               >
                 <div>
                   {/* Clickable Product Image -> Opens Lightbox */}
@@ -619,6 +637,7 @@ export default function HomePage() {
               </motion.div>
             );
           })}
+        </div>
         </div>
       </section>
 
