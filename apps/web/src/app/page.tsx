@@ -73,6 +73,7 @@ interface CartItem {
 
 const CATEGORIES = [
   {
+    slug: '',
     bn: 'সব পণ্য',
     en: 'All Products',
     image: '/images/hero-banner.jpg',
@@ -80,6 +81,7 @@ const CATEGORIES = [
     ring: 'ring-emerald-400',
   },
   {
+    slug: 'honey',
     bn: 'মধু ও প্রাকৃতিক মিষ্টি',
     en: 'Honey & Sweeteners',
     image: '/images/honey.jpg',
@@ -87,6 +89,7 @@ const CATEGORIES = [
     ring: 'ring-amber-400',
   },
   {
+    slug: 'oils',
     bn: 'সরিষা ও কালোজিরা তেল',
     en: 'Edible Oils',
     image: '/images/mustard-oil.jpg',
@@ -94,6 +97,7 @@ const CATEGORIES = [
     ring: 'ring-yellow-400',
   },
   {
+    slug: 'ghee',
     bn: 'খাঁটি ঘি',
     en: 'Pure Ghee',
     image: '/images/ghee.jpg',
@@ -101,6 +105,7 @@ const CATEGORIES = [
     ring: 'ring-orange-400',
   },
   {
+    slug: 'dates',
     bn: 'খেজুর ও ড্রাই ফ্রুটস',
     en: 'Dates & Dry Fruits',
     image: '/images/dates.jpg',
@@ -108,6 +113,7 @@ const CATEGORIES = [
     ring: 'ring-amber-500',
   },
   {
+    slug: 'nuts',
     bn: 'বাদাম ও বীজ',
     en: 'Nuts & Seeds',
     image: '/images/almonds-walnuts.jpg',
@@ -115,6 +121,7 @@ const CATEGORIES = [
     ring: 'ring-lime-500',
   },
   {
+    slug: 'spices',
     bn: 'মশলা ও ভেষজ',
     en: 'Spices & Herbs',
     image: '/images/spices.jpg',
@@ -122,6 +129,7 @@ const CATEGORIES = [
     ring: 'ring-orange-500',
   },
   {
+    slug: 'wellness',
     bn: 'ওয়েলনেস মিক্স',
     en: 'Wellness Mixes',
     image: '/images/mixed-nuts.jpg',
@@ -507,26 +515,18 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Running New Year Fireworks Video Background Behind Categories & Products */}
-      <div className="relative overflow-hidden bg-[#0a1410]">
-        <video
-          src="/videos/new-year-fireworks.mp4"
-          poster="/images/hero-banner.jpg"
-          preload="metadata"
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-        {/* Balanced dark natural tint so video sparkles clearly while cards pop */}
+      {/* Seamless Winter Snowflake Background Behind Categories & Products */}
+      <div
+        className="relative overflow-hidden bg-[#0b1320] bg-cover bg-center bg-no-repeat md:bg-fixed"
+        style={{ backgroundImage: "url('/images/winter-bg.jpg')" }}
+      >
+        {/* Subtle balanced dark scrim so snowflakes shine cleanly & white cards pop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d1f17]/70 via-[#0d1f17]/50 to-[#0d1f17]/75"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b1320]/40 via-[#0b1320]/25 to-[#0b1320]/50"
         />
 
-      {/* Colorful Category Buttons with Real Product Thumbnails */}
+      {/* Colorful Category Buttons -> Dedicated Category Pages */}
       <section className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-6">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-white drop-shadow sm:text-2xl">
@@ -536,16 +536,13 @@ export default function HomePage() {
         <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.bn;
-            return (
-              <button
-                key={cat.bn}
-                onClick={() => setSelectedCategory(cat.bn)}
-                className={`group flex shrink-0 items-center gap-2.5 rounded-2xl border bg-gradient-to-r py-1.5 pl-1.5 pr-4 text-sm font-bold shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
-                  isActive
-                    ? 'border-[#C9A227] from-[#163628] to-[#1f4d38] text-white shadow-lg ring-2 ring-[#C9A227]/70'
-                    : cat.tint
-                }`}
-              >
+            const classes = `group flex shrink-0 items-center gap-2.5 rounded-2xl border bg-gradient-to-r py-1.5 pl-1.5 pr-4 text-sm font-bold shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
+              isActive
+                ? 'border-[#C9A227] from-[#163628] to-[#1f4d38] text-white shadow-lg ring-2 ring-[#C9A227]/70'
+                : cat.tint
+            }`;
+            const inner = (
+              <>
                 <img
                   src={cat.image}
                   alt={bn ? cat.bn : cat.en}
@@ -556,6 +553,19 @@ export default function HomePage() {
                 <span className="whitespace-nowrap">
                   {bn ? cat.bn : cat.en}
                 </span>
+              </>
+            );
+            return cat.slug ? (
+              <Link key={cat.bn} href={`/category/${cat.slug}`} className={classes}>
+                {inner}
+              </Link>
+            ) : (
+              <button
+                key={cat.bn}
+                onClick={() => setSelectedCategory(cat.bn)}
+                className={classes}
+              >
+                {inner}
               </button>
             );
           })}
