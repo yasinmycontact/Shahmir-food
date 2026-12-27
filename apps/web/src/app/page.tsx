@@ -507,10 +507,27 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* Running New Year Fireworks Video Background Behind Categories & Products */}
+      <div className="relative overflow-hidden bg-[#0a1410]">
+        <video
+          src="/videos/new-year-fireworks.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+        {/* Balanced dark natural tint so video sparkles clearly while cards pop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d1f17]/70 via-[#0d1f17]/50 to-[#0d1f17]/75"
+        />
+
       {/* Colorful Category Buttons with Real Product Thumbnails */}
-      <section className="mx-auto max-w-7xl px-4 pt-10 pb-8">
+      <section className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-[#163628] sm:text-2xl">
+          <h2 className="text-xl font-bold text-white drop-shadow sm:text-2xl">
             {bn ? 'ক্যাটাগরি' : 'Categories'}
           </h2>
         </div>
@@ -521,9 +538,9 @@ export default function HomePage() {
               <button
                 key={cat.bn}
                 onClick={() => setSelectedCategory(cat.bn)}
-                className={`group flex shrink-0 items-center gap-2.5 rounded-2xl border bg-gradient-to-r py-1.5 pl-1.5 pr-4 text-sm font-bold shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                className={`group flex shrink-0 items-center gap-2.5 rounded-2xl border bg-gradient-to-r py-1.5 pl-1.5 pr-4 text-sm font-bold shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
                   isActive
-                    ? 'border-[#163628] from-[#163628] to-[#1f4d38] text-white shadow-md ring-2 ring-[#C9A227]/60'
+                    ? 'border-[#C9A227] from-[#163628] to-[#1f4d38] text-white shadow-lg ring-2 ring-[#C9A227]/70'
                     : cat.tint
                 }`}
               >
@@ -543,31 +560,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Products Grid: Dark Natural Glass Background + Crisp Pure White Cards */}
-      <section
-        id="products"
-        className="relative overflow-hidden bg-gradient-to-br from-[#10261d] via-[#163628] to-[#0d1f17] py-14"
-      >
-        {/* Subtle botanical line overlay */}
-        <div
-          aria-hidden="true"
-          className="bg-botanical-pattern pointer-events-none absolute inset-0"
-        />
-        {/* Soft glass ambient glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-12 h-96 w-96 rounded-full bg-[#22C55E]/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-8 h-[28rem] w-[28rem] rounded-full bg-[#C9A227]/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-3xl"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4">
+      {/* Products Grid Floating Over Running Video Background */}
+      <section id="products" className="relative z-10 py-10 pb-16">
+        <div className="mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-white sm:text-2xl">
             {bn ? 'আমাদের পণ্যসমূহ' : 'Our Products'}
@@ -705,6 +700,7 @@ export default function HomePage() {
         </div>
         </div>
       </section>
+      </div>
 
       {/* Trust Blocks (No Lab Test claim) */}
       <section id="trust" className="mx-auto max-w-7xl px-4 py-10">
