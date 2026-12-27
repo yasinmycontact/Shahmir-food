@@ -112,18 +112,14 @@ export default function CategoryPageClient({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Products Section Over Seamless Winter Snowflake Background */}
-      <section
-        className="relative bg-cover bg-center bg-no-repeat py-14"
-        style={{ backgroundImage: "url('/images/winter-bg.jpg')" }}
-      >
-        <div className="pointer-events-none absolute inset-0 bg-[#0b1320]/35" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4">
+      {/* Products Section Over Clean Light Background */}
+      <section className="bg-[#FAF7F0] py-14">
+        <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-2xl font-bold text-white drop-shadow">
+            <h2 className="text-2xl font-bold text-[#163628]">
               {bn ? `${category.bn} — সকল পণ্য` : `${category.en} — All Products`}
             </h2>
-            <span className="rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+            <span className="rounded-full border border-[#E5E0D5] bg-white px-3.5 py-1 text-xs font-semibold text-[#52606D]">
               {bn ? `মোট ${items.length}টি পণ্য` : `${items.length} products`}
             </span>
           </div>
@@ -135,7 +131,7 @@ export default function CategoryPageClient({ slug }: { slug: string }) {
               return (
                 <div
                   key={p.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl bg-white shadow-[0_14px_36px_rgba(0,0,0,0.35)] transition hover:-translate-y-1"
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E0D5] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div>
                     <Link href={`/product/${p.id}`} className="block aspect-[4/3] overflow-hidden bg-[#FAF7F0]">

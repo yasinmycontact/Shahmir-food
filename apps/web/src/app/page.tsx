@@ -515,21 +515,13 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Seamless Winter Snowflake Background Behind Categories & Products */}
-      <div
-        className="relative overflow-hidden bg-[#0b1320] bg-cover bg-center bg-no-repeat md:bg-fixed"
-        style={{ backgroundImage: "url('/images/winter-bg.jpg')" }}
-      >
-        {/* Subtle balanced dark scrim so snowflakes shine cleanly & white cards pop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b1320]/40 via-[#0b1320]/25 to-[#0b1320]/50"
-        />
+      {/* Clean Light Background Behind Categories & Products */}
+      <div className="relative bg-[#FAF7F0]">
 
       {/* Colorful Category Buttons -> Dedicated Category Pages */}
       <section className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white drop-shadow sm:text-2xl">
+          <h2 className="text-xl font-bold text-[#163628] sm:text-2xl">
             {bn ? 'ক্যাটাগরি' : 'Categories'}
           </h2>
         </div>
@@ -576,10 +568,10 @@ export default function HomePage() {
       <section id="products" className="relative z-10 py-10 pb-16">
         <div className="mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white sm:text-2xl">
+          <h2 className="text-xl font-bold text-[#163628] sm:text-2xl">
             {bn ? 'আমাদের পণ্যসমূহ' : 'Our Products'}
           </h2>
-          <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#FDE047] backdrop-blur-md">
+          <span className="rounded-full border border-[#E5E0D5] bg-white px-3.5 py-1 text-xs font-semibold text-[#52606D]">
             {bn
               ? `মোট ${filteredProducts.length}টি পণ্য`
               : `${filteredProducts.length} products`}
@@ -600,7 +592,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white bg-white shadow-[0_14px_36px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_rgba(0,0,0,0.38)]"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E0D5] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div>
                   {/* Clickable Product Image -> Opens Lightbox */}
