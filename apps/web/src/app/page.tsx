@@ -72,14 +72,62 @@ interface CartItem {
 }
 
 const CATEGORIES = [
-  { bn: 'সব পণ্য', en: 'All Products' },
-  { bn: 'মধু ও প্রাকৃতিক মিষ্টি', en: 'Honey & Sweeteners' },
-  { bn: 'সরিষা ও কালোজিরা তেল', en: 'Edible Oils' },
-  { bn: 'খাঁটি ঘি', en: 'Pure Ghee' },
-  { bn: 'খেজুর ও ড্রাই ফ্রুটস', en: 'Dates & Dry Fruits' },
-  { bn: 'বাদাম ও বীজ', en: 'Nuts & Seeds' },
-  { bn: 'মশলা ও ভেষজ', en: 'Spices & Herbs' },
-  { bn: 'ওয়েলনেস মিক্স', en: 'Wellness Mixes' },
+  {
+    bn: 'সব পণ্য',
+    en: 'All Products',
+    image: '/images/hero-banner.jpg',
+    tint: 'from-emerald-50 to-green-100/70 border-emerald-200 text-[#14532D] hover:border-emerald-500',
+    ring: 'ring-emerald-400',
+  },
+  {
+    bn: 'মধু ও প্রাকৃতিক মিষ্টি',
+    en: 'Honey & Sweeteners',
+    image: '/images/honey.jpg',
+    tint: 'from-amber-50 to-yellow-100/70 border-amber-200 text-amber-950 hover:border-amber-500',
+    ring: 'ring-amber-400',
+  },
+  {
+    bn: 'সরিষা ও কালোজিরা তেল',
+    en: 'Edible Oils',
+    image: '/images/mustard-oil.jpg',
+    tint: 'from-yellow-50 to-lime-100/60 border-yellow-300 text-yellow-950 hover:border-yellow-500',
+    ring: 'ring-yellow-400',
+  },
+  {
+    bn: 'খাঁটি ঘি',
+    en: 'Pure Ghee',
+    image: '/images/ghee.jpg',
+    tint: 'from-orange-50 to-amber-100/70 border-orange-200 text-orange-950 hover:border-orange-500',
+    ring: 'ring-orange-400',
+  },
+  {
+    bn: 'খেজুর ও ড্রাই ফ্রুটস',
+    en: 'Dates & Dry Fruits',
+    image: '/images/dates.jpg',
+    tint: 'from-stone-100 to-amber-100/70 border-amber-300 text-stone-900 hover:border-amber-600',
+    ring: 'ring-amber-500',
+  },
+  {
+    bn: 'বাদাম ও বীজ',
+    en: 'Nuts & Seeds',
+    image: '/images/almonds-walnuts.jpg',
+    tint: 'from-lime-50 to-emerald-100/60 border-lime-300 text-emerald-950 hover:border-lime-600',
+    ring: 'ring-lime-500',
+  },
+  {
+    bn: 'মশলা ও ভেষজ',
+    en: 'Spices & Herbs',
+    image: '/images/spices.jpg',
+    tint: 'from-rose-50 to-orange-100/70 border-orange-300 text-rose-950 hover:border-orange-500',
+    ring: 'ring-orange-500',
+  },
+  {
+    bn: 'ওয়েলনেস মিক্স',
+    en: 'Wellness Mixes',
+    image: '/images/mixed-nuts.jpg',
+    tint: 'from-teal-50 to-emerald-100/60 border-teal-200 text-teal-950 hover:border-teal-500',
+    ring: 'ring-teal-400',
+  },
 ];
 
 export default function HomePage() {
@@ -459,27 +507,39 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Category Filter Pills (Zero emojis) */}
-      <section className="mx-auto max-w-7xl px-4 pt-10">
+      {/* Colorful Category Buttons with Real Product Thumbnails */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 pb-8">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-[#163628] sm:text-2xl">
             {bn ? 'ক্যাটাগরি' : 'Categories'}
           </h2>
         </div>
-        <div className="mt-4 flex gap-2.5 overflow-x-auto pb-2">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.bn}
-              onClick={() => setSelectedCategory(cat.bn)}
-              className={`shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition ${
-                selectedCategory === cat.bn
-                  ? 'border-[#163628] bg-[#163628] text-white shadow-sm'
-                  : 'border-[#D8D1C2] bg-white text-[#1F2933] hover:border-[#163628] hover:text-[#163628]'
-              }`}
-            >
-              {bn ? cat.bn : cat.en}
-            </button>
-          ))}
+        <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+          {CATEGORIES.map((cat) => {
+            const isActive = selectedCategory === cat.bn;
+            return (
+              <button
+                key={cat.bn}
+                onClick={() => setSelectedCategory(cat.bn)}
+                className={`group flex shrink-0 items-center gap-2.5 rounded-2xl border bg-gradient-to-r py-1.5 pl-1.5 pr-4 text-sm font-bold shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                  isActive
+                    ? 'border-[#163628] from-[#163628] to-[#1f4d38] text-white shadow-md ring-2 ring-[#C9A227]/60'
+                    : cat.tint
+                }`}
+              >
+                <img
+                  src={cat.image}
+                  alt={bn ? cat.bn : cat.en}
+                  className={`h-9 w-9 shrink-0 rounded-full object-cover ring-2 transition duration-300 group-hover:scale-105 ${
+                    isActive ? 'ring-[#C9A227]' : cat.ring
+                  }`}
+                />
+                <span className="whitespace-nowrap">
+                  {bn ? cat.bn : cat.en}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
