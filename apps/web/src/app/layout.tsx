@@ -1,6 +1,11 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Hind_Siliguri, Inter, Playfair_Display, Baloo_Da_2 } from 'next/font/google';
 import './globals.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
 
 const hindSiliguri = Hind_Siliguri({
   subsets: ['bengali', 'latin'],

@@ -6,16 +6,16 @@ export function ShahmirLogo({
   className?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       <img
         src="/images/shahmir-emblem.png"
         alt={lang === 'bn' ? 'শাহমির ফুড লোগো' : 'Shahmir Food Logo'}
-        className="h-11 w-auto shrink-0 object-contain sm:h-12"
+        className="h-9 w-auto shrink-0 object-contain sm:h-12"
       />
-      <span className="h-8 w-px shrink-0 bg-[#D97706]/35" aria-hidden="true" />
+      <span className="h-7 w-px shrink-0 bg-[#D97706]/35 sm:h-8" aria-hidden="true" />
       <span className="flex flex-col leading-none">
         <span
-          className={`text-xl font-extrabold tracking-tight text-[#14532D] sm:text-2xl ${
+          className={`text-base font-extrabold tracking-tight text-[#14532D] sm:text-2xl ${
             lang === 'bn' ? 'font-display-bn' : 'font-display-en'
           }`}
         >

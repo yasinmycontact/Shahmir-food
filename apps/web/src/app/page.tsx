@@ -315,7 +315,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] pb-20 text-[#1F2933] md:pb-0">
+    <div className="min-h-screen overflow-x-hidden bg-[#FAF7F0] pb-20 text-[#1F2933] md:pb-0">
       {/* Announcement Bar */}
       <div className="bg-[#163628] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#FAF7F0]">
         {bn
@@ -511,6 +511,8 @@ export default function HomePage() {
       <div className="relative overflow-hidden bg-[#0a1410]">
         <video
           src="/videos/new-year-fireworks.mp4"
+          poster="/images/hero-banner.jpg"
+          preload="metadata"
           autoPlay
           loop
           muted
